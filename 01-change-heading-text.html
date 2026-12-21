@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1 id="heading">Old Heading</h1>
+  <button id="changeBtn">Change Text</button>
+
+  <script>
+    const heading = document.getElementById("heading");
+    const changeBtn = document.getElementById("changeBtn");
+
+    changeBtn.addEventListener("click", () => {
+      heading.textContent = "New DOM Heading!";
+    });
+  </script>
+</body>
+</html>

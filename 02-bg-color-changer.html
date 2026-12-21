@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <button class="color-btn" data-color="crimson">Red</button>
+  <button class="color-btn" data-color="seagreen">Green</button>
+  <button class="color-btn" data-color="">Reset</button>
+
+  <script>
+    const buttons = document.querySelectorAll(".color-btn");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.body.style.backgroundColor = btn.dataset.color;
+      });
+    });
+  </script>
+</body>
+</html>

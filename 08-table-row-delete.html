@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr><th>Name</th><th>Action</th></tr>
+    </thead>
+    <tbody id="tableBody">
+      <tr><td>Aarav</td><td><button class="del-row">Delete</button></td></tr>
+      <tr><td>Riya</td><td><button class="del-row">Delete</button></td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    const tbody = document.getElementById("tableBody");
+    tbody.addEventListener("click", (event) => {
+      if (event.target.classList.contains("del-row")) {
+        event.target.closest("tr").remove();
+      }
+    });
+  </script>
+</body>
+</html>

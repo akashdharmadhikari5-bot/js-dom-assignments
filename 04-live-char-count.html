@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <textarea id="bio" rows="4" cols="35" placeholder="Type something..."></textarea>
+  <p id="charCount">Characters: 0</p>
+
+  <script>
+    const bio = document.getElementById("bio");
+    const charCount = document.getElementById("charCount");
+
+    bio.addEventListener("input", () => {
+      charCount.textContent = `Characters: ${bio.value.length}`;
+    });
+  </script>
+</body>
+</html>

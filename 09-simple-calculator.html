@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <input id="num1" type="number" placeholder="Num 1" />
+  <select id="op">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*">*</option>
+    <option value="/">/</option>
+  </select>
+  <input id="num2" type="number" placeholder="Num 2" />
+  <button id="calcBtn">Calculate</button>
+  <p id="result">Result: -</p>
+
+  <script>
+    document.getElementById("calcBtn").addEventListener("click", () => {
+      const a = Number(document.getElementById("num1").value);
+      const b = Number(document.getElementById("num2").value);
+      const op = document.getElementById("op").value;
+      let res;
+
+      if (op === "+") res = a + b;
+      else if (op === "-") res = a - b;
+      else if (op === "*") res = a * b;
+      else res = b === 0 ? "Cannot divide by 0" : a / b;
+
+      document.getElementById("result").textContent = `Result: ${res}`;
+    });
+  </script>
+</body>
+</html>

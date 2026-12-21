@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <img id="previewImg" src="img1.webp" alt="Image 1" width="220" />
+  <br />
+  <button id="swapBtn">Switch Image</button>
+
+  <script>
+    const img = document.getElementById("previewImg");
+    const swapBtn = document.getElementById("swapBtn");
+    let toggled = false;
+
+    swapBtn.addEventListener("click", () => {
+      toggled = !toggled;
+      img.setAttribute("src", toggled ? "img2.webp" : "img1.webp");
+      img.setAttribute("alt", toggled ? "Image 2" : "Image 1");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .done { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+  <input id="todoInput" type="text" placeholder="Add task..." />
+  <button id="todoAdd">Add</button>
+  <ul id="todoList"></ul>
+
+  <script>
+    const todoInput = document.getElementById("todoInput");
+    const todoAdd = document.getElementById("todoAdd");
+    const todoList = document.getElementById("todoList");
+
+    todoAdd.addEventListener("click", () => {
+      const text = todoInput.value.trim();
+      if (!text) return;
+
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span class="task-text">${text}</span>
+        <button class="done-btn">Done</button>
+        <button class="del-btn">Delete</button>
+      `;
+      todoList.appendChild(li);
+      todoInput.value = "";
+    });
+
+    todoList.addEventListener("click", (e) => {
+      const li = e.target.closest("li");
+      if (!li) return;
+
+      if (e.target.classList.contains("done-btn")) {
+        li.querySelector(".task-text").classList.toggle("done");
+      } else if (e.target.classList.contains("del-btn")) {
+        li.remove();
+      }
+    });
+  </script>
+</body>
+</html>
